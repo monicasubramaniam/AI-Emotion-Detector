@@ -1,13 +1,16 @@
 # AI Emotion Detector
 
 ## Project Overview
-An NLP-based Machine Learning project that predicts emotions from user-input text.
+An NLP-based Machine Learning project that predicts emotions from user-input text using TF-IDF Vectorization and Logistic Regression. The project includes an interactive web application built with Streamlit.
 
 ## Technologies Used
 - Python
 - Scikit-learn
+- Pandas
 - TF-IDF Vectorization
 - Logistic Regression
+- Streamlit
+- Joblib
 
 ## Emotions Detected
 - Happy
@@ -17,11 +20,18 @@ An NLP-based Machine Learning project that predicts emotions from user-input tex
 - Surprise
 
 ## How It Works
-1. Collects sample sentences with emotion labels.
+1. Uses a labeled dataset containing 150 sample sentences.
 2. Converts text into numerical features using TF-IDF.
 3. Trains a Logistic Regression classification model.
-4. Accepts a new sentence from the user.
-5. Predicts the emotion based on the trained model.
+4. Saves the trained model using Joblib.
+5. Accepts new text through a Streamlit web interface.
+6. Predicts the emotion and displays prediction confidence.
+
+## Model Evaluation
+- Test Accuracy: 50%
+- 5-Fold Cross-Validation Average: 60.67%
+
+*Note: This is a beginner-level educational project. The dataset is relatively small, so predictions may not always be accurate. Prediction confidence is not the same as model accuracy.*
 
 ## Sample Predictions
 
@@ -38,14 +48,17 @@ Install dependencies:
 
 `pip install -r requirements.txt`
 
-Run:
+Run the Streamlit application:
 
-`python emotion_detection.py`
+`python -m streamlit run emotion_app.py`
+
+## Project Files
+- `emotion_detection.py` – Model training and evaluation.
+- `emotion_app.py` – Streamlit web application.
+- `emotion_model.pkl` – Saved trained model and TF-IDF vectorizer.
 
 ## Future Improvements
-- Increase the training dataset.
 - Improve prediction accuracy.
+- Explore larger and more diverse datasets.
 - Add more emotion categories.
-- Build a simple web interface.
-
-**Note:** This is a beginner-level educational project. Predictions may not always be accurate because the training dataset is small.
+- Enhance the web application interface.
